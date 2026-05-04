@@ -1,0 +1,53 @@
+<div class="app-shell flex items-center justify-center">
+  <div class="app-frame grid max-w-5xl overflow-hidden md:grid-cols-2">
+    <section class="hidden bg-teal-700 p-10 text-white md:block">
+      <p class="text-sm uppercase tracking-[0.2em] text-teal-100">New Account</p>
+      <h1 class="mt-4 text-4xl font-bold leading-tight">Register for the Exam Portal</h1>
+      <p class="mt-4 text-teal-50/90">
+        Create a student or teacher account to manage exams, attempt tests, and view results.
+      </p>
+      <ul class="mt-8 space-y-2 text-sm text-teal-50/90">
+        <li>Role-based dashboard access</li>
+        <li>Question bank and exam generation</li>
+        <li>Instant exam result feedback</li>
+      </ul>
+    </section>
+
+    <section class="p-7 md:p-10">
+      <h2 class="title-xl text-slate-900">Create Account</h2>
+      <p class="subtle mt-2 text-sm">Register once and continue to your dashboard.</p>
+
+      <form class="mt-8 space-y-5" (submit)="onSubmit()">
+        <div>
+          <label for="name" class="mb-1.5 block text-sm font-medium text-slate-700">Full Name</label>
+          <input [(ngModel)]="formData.name" name="name" type="text" required class="field" placeholder="John Doe">
+        </div>
+
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
+          <input [(ngModel)]="formData.email" name="email" type="email" required class="field" placeholder="john@example.com">
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
+          <input [(ngModel)]="formData.password" name="password" type="password" required class="field" placeholder="Create password">
+        </div>
+
+        <div>
+          <label for="role" class="mb-1.5 block text-sm font-medium text-slate-700">Role</label>
+          <select [(ngModel)]="formData.role" name="role" class="field">
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-main w-full">Create Account</button>
+
+        <p class="text-center text-sm text-slate-600">
+          Already registered?
+          <a routerLink="/login" class="font-semibold text-teal-700 hover:text-teal-800">Sign in</a>
+        </p>
+      </form>
+    </section>
+  </div>
+</div>

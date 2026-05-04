@@ -1,0 +1,11 @@
+[
+  {
+    "adminUsername": "admin",
+    "adminPassword": "admin123",
+    "userId": 1,
+    "studentId": "S999",
+    "deptName": "CSE_TEST",
+    "reportTable": "student",
+    "entityTable": "student"
+  }
+]

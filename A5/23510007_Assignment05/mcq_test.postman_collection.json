@@ -1,0 +1,81 @@
+{
+  "info": {
+    "_postman_id": "3dd1d594-2ead-49da-b0fe-30cecf7f3b7f",
+    "name": "mcq_test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41551150"
+  },
+  "item": [
+    {
+      "name": "http://localhost:5000/api/auth/signin",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"admin2\",\r\n  \"password\": \"admin123\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/auth/signin",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "auth",
+            "signin"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjI4OTU0ZDFjLTBkNWEtNGVjNC1iZWFiLTBjMjlhMGY5YjA3NSIsInJvbGUiOiJ0ZWFjaGVyIiwiaWF0IjoxNzcxMTQ5MDU2LCJleHAiOjE3NzEyMzU0NTZ9._2OAE6jnRFI46MYCdOgTiJtpplgvO5wr4Aw4ApVcr_w",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.test(\"Status code is 200\", function () {\r",
+          "    pm.response.to.have.status(200);\r",
+          "});\r",
+          "\r",
+          "pm.test(\"Response time < 1500 ms\", function () {\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
+          "});\r",
+          ""
+        ]
+      }
+    }
+  ]
+}

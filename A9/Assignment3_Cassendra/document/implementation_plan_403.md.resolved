@@ -1,0 +1,20 @@
+# Plan to Fix 403 Forbidden Error
+
+I have identified that the [server/.env](file:///d:/ADS%20Lab/Assignment3/server/.env) file is corrupted, which leads to incorrect environment variable loading. This causes JWT verification to fail.
+
+## Proposed Changes
+
+### [Server]
+
+#### [MODIFY] [.env](file:///d:/ADS%20Lab/Assignment3/server/.env)
+- Restore the correct contents of the [.env](file:///d:/ADS%20Lab/Assignment3/server/.env) file, ensuring all database variables and the `JWT_SECRET` are properly defined on separate lines.
+
+#### [MODIFY] [index.js](file:///d:/ADS%20Lab/Assignment3/server/index.js)
+- Ensure `dotenv.config()` is at the very top (already done).
+
+## Verification Plan
+
+### Manual Verification
+1. Restart the server.
+2. Log in as a student (`zhang` / `password123`).
+3. Verify that the dashboard loads correctly without 403 errors.

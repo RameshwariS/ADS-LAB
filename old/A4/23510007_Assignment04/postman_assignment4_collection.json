@@ -1,0 +1,286 @@
+{
+  "info": {
+    "name": "Assignment4 API Routes",
+    "description": "Postman collection for Assignment 4 backend routes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "API Running",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) pm.collectionVariables.set('teacherToken', res.token);",
+                  "if (res.user && res.user.id) pm.collectionVariables.set('teacherId', res.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Teacher One\",\n  \"email\": \"teacher1@example.com\",\n  \"password\": \"Pass@123\",\n  \"role\": \"Teacher\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          },
+          "response": []
+        },
+        {
+          "name": "Login Teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) pm.collectionVariables.set('teacherToken', res.token);",
+                  "if (res.user && res.user.id) pm.collectionVariables.set('teacherId', res.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teacher1@example.com\",\n  \"password\": \"Pass@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Register Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) pm.collectionVariables.set('studentToken', res.token);",
+                  "if (res.user && res.user.id) pm.collectionVariables.set('studentId', res.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Student One\",\n  \"email\": \"student1@example.com\",\n  \"password\": \"Pass@123\",\n  \"role\": \"Student\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          },
+          "response": []
+        },
+        {
+          "name": "Login Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) pm.collectionVariables.set('studentToken', res.token);",
+                  "if (res.user && res.user.id) pm.collectionVariables.set('studentId', res.user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student1@example.com\",\n  \"password\": \"Pass@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Logged In User (Teacher)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-auth-token", "value": "{{teacherToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/auth/user"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Questions (Teacher/Admin)",
+      "item": [
+        {
+          "name": "Create Question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.id) pm.collectionVariables.set('questionId', res.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-auth-token", "value": "{{teacherToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionText\": \"What is 2 + 2?\",\n  \"imageUrl\": null,\n  \"mathExpression\": \"2 + 2\",\n  \"difficulty\": \"Easy\",\n  \"options\": [\n    { \"optionText\": \"3\", \"isCorrect\": false },\n    { \"optionText\": \"4\", \"isCorrect\": true },\n    { \"optionText\": \"5\", \"isCorrect\": false },\n    { \"optionText\": \"6\", \"isCorrect\": false }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/questions"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Questions",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-auth-token", "value": "{{teacherToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/questions"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Question",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-auth-token", "value": "{{teacherToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionText\": \"What is 3 + 3?\",\n  \"difficulty\": \"Medium\",\n  \"options\": [\n    { \"optionText\": \"5\", \"isCorrect\": false },\n    { \"optionText\": \"6\", \"isCorrect\": true },\n    { \"optionText\": \"7\", \"isCorrect\": false },\n    { \"optionText\": \"8\", \"isCorrect\": false }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/questions/{{questionId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exams",
+      "item": [
+        {
+          "name": "Create Exam (Teacher/Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.id) pm.collectionVariables.set('examId', res.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-auth-token", "value": "{{teacherToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Math Quiz 1\",\n  \"description\": \"Basic arithmetic test\",\n  \"startTime\": \"2026-02-23T10:00:00.000Z\",\n  \"endTime\": \"2026-02-23T11:00:00.000Z\",\n  \"durationMinutes\": 60,\n  \"questionIds\": [\n    \"{{questionId}}\"\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/exams"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exams (Teacher)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-auth-token", "value": "{{teacherToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/exams"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exams (Student)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-auth-token", "value": "{{studentToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/exams"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exam By ID (Teacher)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-auth-token", "value": "{{teacherToken}}" }
+            ],
+            "url": "{{baseUrl}}/api/exams/{{examId}}"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "teacherToken", "value": "" },
+    { "key": "studentToken", "value": "" },
+    { "key": "teacherId", "value": "" },
+    { "key": "studentId", "value": "" },
+    { "key": "questionId", "value": "" },
+    { "key": "examId", "value": "" }
+  ]
+}

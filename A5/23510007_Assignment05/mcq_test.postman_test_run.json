@@ -1,0 +1,806 @@
+{
+	"id": "6d97e16a-3277-4522-ab10-b3573f701231",
+	"name": "mcq_test",
+	"timestamp": "2026-02-22T16:20:26.848Z",
+	"collection_id": "41551150-3dd1d594-2ead-49da-b0fe-30cecf7f3b7f",
+	"folder_id": 0,
+	"environment_id": "41551150-682ac90b-6fdf-43ff-95a7-80c0be1cb586",
+	"totalPass": 16,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-02-22T16:20:24.744Z",
+	"totalFail": 48,
+	"results": [
+		{
+			"id": "3e24496d-3135-4a54-b83a-678dff57d410",
+			"name": "Login",
+			"url": "http://localhost:5000/api/login",
+			"time": 5,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "399399f4-7a67-42f6-aefe-b7bc01dfe765",
+			"name": "Create User (admin)",
+			"url": "http://localhost:5000/api/users",
+			"time": 3,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "fb8d9cd4-8f0d-4142-9a60-eab82600cd37",
+			"name": "List Users (admin)",
+			"url": "http://localhost:5000/api/users",
+			"time": 4,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "e5450c9e-8f9b-4c3e-bf22-1ca31a02f8cf",
+			"name": "Update User by ID (admin)",
+			"url": "http://localhost:5000/api/users/{{adminUserId}}",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "769cf320-8cf8-4c27-b69f-b12296450c94",
+			"name": "Delete User by ID (admin)",
+			"url": "http://localhost:5000/api/users/{{adminUserId}}",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "e77bb803-00fe-4796-af04-cc3bb0e9f1d6",
+			"name": "Get My Profile (token)",
+			"url": "http://localhost:5000/api/me",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "3e7f9ed3-6f80-4a19-a235-e35a4145dd52",
+			"name": "List Students (token)",
+			"url": "http://localhost:5000/api/students/",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "1f453f0e-dceb-4804-9bec-45963ccf9673",
+			"name": "Create Student (admin)",
+			"url": "http://localhost:5000/api/students/",
+			"time": 3,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "bfe5661a-b4e3-4ce1-820b-0114df99cbe3",
+			"name": "Update Student by ID (admin)",
+			"url": "http://localhost:5000/api/students/{{studentId}}",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "06d63560-a415-4050-8062-605f3c004271",
+			"name": "Delete Student by ID (admin)",
+			"url": "http://localhost:5000/api/students/{{studentId}}",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "3566de0f-9fd8-46ce-8eb5-cefc7b96a3d4",
+			"name": "List Departments (token)",
+			"url": "http://localhost:5000/api/departments/",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "d08fe6ac-5fc7-45a1-943e-58b77c254122",
+			"name": "Create Department (admin)",
+			"url": "http://localhost:5000/api/departments/",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "1b42442b-81c4-46df-920b-8179fc3c2b99",
+			"name": "Update Department by ID (admin)",
+			"url": "http://localhost:5000/api/departments/{{deptId}}",
+			"time": 3,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "840698b9-ab00-4002-aeff-752ebd9ec960",
+			"name": "Delete Department by ID (admin)",
+			"url": "http://localhost:5000/api/departments/{{deptId}}",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "52204210-eea4-4abf-963d-e4026cbf84f4",
+			"name": "Report Tables (token)",
+			"url": "http://localhost:5000/api/report/tables",
+			"time": 3,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				3
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		},
+		{
+			"id": "c6300492-b208-49c6-9cca-a7cce41b3fbd",
+			"name": "Report by Table (token)",
+			"url": "http://localhost:5000/api/report/{{table}}",
+			"time": 2,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code is success": false,
+				"Response time < 1500ms": true,
+				"Content-Type is JSON (when body exists)": false,
+				"Body is valid JSON (when body exists)": false
+			},
+			"testPassFailCounts": {
+				"Status code is success": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response time < 1500ms": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Content-Type is JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Body is valid JSON (when body exists)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				2
+			],
+			"allTests": [
+				{
+					"Status code is success": false,
+					"Response time < 1500ms": true,
+					"Content-Type is JSON (when body exists)": false,
+					"Body is valid JSON (when body exists)": false
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 41,
+	"collection": {
+		"requests": [
+			{
+				"id": "3e24496d-3135-4a54-b83a-678dff57d410",
+				"method": "POST"
+			},
+			{
+				"id": "399399f4-7a67-42f6-aefe-b7bc01dfe765",
+				"method": "POST"
+			},
+			{
+				"id": "fb8d9cd4-8f0d-4142-9a60-eab82600cd37",
+				"method": "GET"
+			},
+			{
+				"id": "e5450c9e-8f9b-4c3e-bf22-1ca31a02f8cf",
+				"method": "PUT"
+			},
+			{
+				"id": "769cf320-8cf8-4c27-b69f-b12296450c94",
+				"method": "DELETE"
+			},
+			{
+				"id": "e77bb803-00fe-4796-af04-cc3bb0e9f1d6",
+				"method": "GET"
+			},
+			{
+				"id": "3e7f9ed3-6f80-4a19-a235-e35a4145dd52",
+				"method": "GET"
+			},
+			{
+				"id": "1f453f0e-dceb-4804-9bec-45963ccf9673",
+				"method": "POST"
+			},
+			{
+				"id": "bfe5661a-b4e3-4ce1-820b-0114df99cbe3",
+				"method": "PUT"
+			},
+			{
+				"id": "06d63560-a415-4050-8062-605f3c004271",
+				"method": "DELETE"
+			},
+			{
+				"id": "3566de0f-9fd8-46ce-8eb5-cefc7b96a3d4",
+				"method": "GET"
+			},
+			{
+				"id": "d08fe6ac-5fc7-45a1-943e-58b77c254122",
+				"method": "POST"
+			},
+			{
+				"id": "1b42442b-81c4-46df-920b-8179fc3c2b99",
+				"method": "PUT"
+			},
+			{
+				"id": "840698b9-ab00-4002-aeff-752ebd9ec960",
+				"method": "DELETE"
+			},
+			{
+				"id": "52204210-eea4-4abf-963d-e4026cbf84f4",
+				"method": "GET"
+			},
+			{
+				"id": "c6300492-b208-49c6-9cca-a7cce41b3fbd",
+				"method": "GET"
+			}
+		]
+	}
+}

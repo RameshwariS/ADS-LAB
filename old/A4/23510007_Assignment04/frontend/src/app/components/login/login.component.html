@@ -1,0 +1,41 @@
+<div class="app-shell flex items-center justify-center">
+  <div class="app-frame grid max-w-5xl overflow-hidden md:grid-cols-2">
+    <section class="hidden bg-slate-900 p-10 text-white md:block">
+      <p class="text-sm uppercase tracking-[0.2em] text-teal-200">Assignment 4</p>
+      <h1 class="mt-4 text-4xl font-bold leading-tight">MCQ Exam Portal</h1>
+      <p class="mt-4 text-slate-300">
+        Access your dashboard, attempt exams, and monitor progress from one place.
+      </p>
+      <div class="mt-10 rounded-2xl border border-white/20 bg-white/10 p-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-slate-300">Module Access</p>
+        <p class="mt-2 text-sm text-white">Teacher controls and student exam flow with secure role-based login.</p>
+      </div>
+    </section>
+
+    <section class="p-7 md:p-10">
+      <h2 class="title-xl text-slate-900">Sign In</h2>
+      <p class="subtle mt-2 text-sm">Use your registered account to continue.</p>
+
+      <form class="mt-8 space-y-5" (submit)="onSubmit()">
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
+          <input [(ngModel)]="formData.email" name="email" type="email" required class="field" placeholder="john@example.com">
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
+          <input [(ngModel)]="formData.password" name="password" type="password" required class="field" placeholder="Enter password">
+        </div>
+
+        <button type="submit" class="btn-main w-full">
+          Continue to Dashboard
+        </button>
+
+        <p class="text-center text-sm text-slate-600">
+          New user?
+          <a routerLink="/register" class="font-semibold text-teal-700 hover:text-teal-800">Create account</a>
+        </p>
+      </form>
+    </section>
+  </div>
+</div>

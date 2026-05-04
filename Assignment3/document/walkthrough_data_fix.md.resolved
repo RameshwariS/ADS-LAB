@@ -1,0 +1,29 @@
+# Walkthrough - Student Dashboard Data Population
+
+I have resolved the issue where the student dashboard was showing an empty course list.
+
+## Changes Made
+
+### 1. Enhanced Seed Data
+Updated [server/seed.sql](file:///d:/ADS%20Lab/Assignment3/server/seed.sql) to include missing records for the core academic entities:
+- **Sections**: Created actual course sections for 2024.
+- **Teaching Assignments**: Linked instructors to these sections.
+- **Enrollments**: Enrolled student `zhang` (and others) into sections with grades.
+
+### 2. Database Reset
+I re-initialized the database using `node init-db.js` to apply the new seed data to the `section`, `teaches`, and `takes` tables.
+
+## Verification Results
+
+### Data Verification
+A count check confirmed the tables are now populated:
+- **Sections**: 3 records
+- **Teaches**: 3 records
+- **Takes (Enrollments)**: 3 records
+
+### Student Dashboard
+When logged in as `zhang`, the dashboard now correctly displays the "Academic Record" table with enrolled courses, titles, grades, and semesters.
+
+## How to Verify
+1. Log in as student `zhang` / `password123`.
+2. Check the "Academic Record" table; it should now be fully populated.

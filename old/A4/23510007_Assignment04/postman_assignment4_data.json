@@ -1,0 +1,14 @@
+[
+  {
+    "teacherName": "rameshwari",
+    "teacherEmail": "shrutisatpute1112@gmail.com",
+    "teacherPassword": "admin123",
+    "studentName": "Student One",
+    "studentEmail": "student1@example.com",
+    "studentPassword": "Pass@123",
+    "questionText": "What is 2 + 2?",
+    "difficulty": "Easy",
+    "examTitle": "Math Quiz 1",
+    "examDescription": "Basic arithmetic test"
+  }
+]

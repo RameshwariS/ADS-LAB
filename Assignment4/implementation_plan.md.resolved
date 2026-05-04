@@ -1,0 +1,29 @@
+# Plan to Implement Grade Entry for Instructors
+
+To differentiate instructor and student permissions, I will add a feature allowing instructors to enter and update grades for students in their assigned courses.
+
+## Proposed Changes
+
+### [Backend]
+
+#### [MODIFY] [dashboardController.js](file:///d:/ADS%20Lab/Assignment3/server/controllers/dashboardController.js)
+- Add `getSectionStudents`: Fetches students enrolled in a specific section.
+- Add `updateGrade`: Specifically updates a student's grade for a section.
+
+#### [MODIFY] [api.js](file:///d:/ADS%20Lab/Assignment3/server/routes/api.js)
+- Register the new instructor-specific routes.
+
+### [Frontend]
+
+#### [MODIFY] [instructor-dashboard.component.ts](file:///d:/ADS%20Lab/Assignment3/client/src/app/components/dashboard/instructor-dashboard/instructor-dashboard.component.ts)
+- Add UI to display the student list for a selected course.
+- Add input fields and "Update" buttons for grade entry.
+
+## Verification Plan
+
+### Manual Verification
+- Log in as `srinivasan` (Instructor).
+- View assigned courses and click on one to see students.
+- Update a student's grade and verify it persists.
+- Log in as `zhang` (Student).
+- Verify the updated grade is visible but cannot be changed.

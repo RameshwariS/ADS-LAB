@@ -1,0 +1,35 @@
+# Goal Description
+The objective is to set up a distributed PostgreSQL database system with 3 nodes, configure it as the backend for Assignment 3 & 4, and demonstrate that data added to one node is visible on others when portals are connected. This completes Assignment 8.
+
+## User Review Required
+> [!IMPORTANT]
+> The setup will use **PostgreSQL Streaming Replication**.
+> - **Node 1 (Primary, Port 5432)**: Accepts both Read and Write operations.
+> - **Node 2 (Replica 1, Port 5433)**: Read-Only for display.
+> - **Node 3 (Replica 2, Port 5434)**: Read-Only for display.
+> 
+> Therefore, to demonstrate "adding data from one node and see on another", we will add data from the Portal connected to **Node 1**, and view the data from the Portals connected to **Node 2 and Node 3**. Please let me know if you would prefer a complex Multi-Master setup (Logical Replication) where writes are allowed on ALL nodes.
+
+## Proposed Changes
+
+### PostgreSQL Distributed Setup
+- Initialize **Node 1** data directory (`d:\ADS Lab\A8\pgdata\node1`).
+- Configure `postgresql.conf` on Node 1 for Master (`wal_level=replica`, `max_wal_senders=3`, `hot_standby=on`).
+- Create a replication user `replicator`.
+- Perform a base backup (`pg_basebackup`) from Node 1 to create **Node 2** (`d:\ADS Lab\A8\pgdata\node2`) and **Node 3** (`d:\ADS Lab\A8\pgdata\node3`).
+- Configure Node 2 and Node 3 to run on ports `5433` and `5434` respectively as hot standbys.
+- Start all three nodes using `pg_ctl`.
+
+### Application Backend (Assignments 3 & 4)
+- Create three configuration files / environment sets for the backend so we can run 3 instances of the backend portal:
+  - **Portal A**: Connects to Node 1 (Port 5432)
+  - **Portal B**: Connects to Node 2 (Port 5433)
+  - **Portal C**: Connects to Node 3 (Port 5434)
+- Seed the DB schema for Assignments 3 & 4 into Node 1 (which will automatically replicate to Node 2/3).
+
+## Verification Plan
+### Manual Verification
+1. Start Node 1, Node 2, and Node 3.
+2. Start Portal A on port 3000, Portal B on port 3001, Portal C on port 3002.
+3. Access Portal A, add a new record (e.g., booked ticket or new user).
+4. Access Portal B and Portal C, and verify the newly added record is visible.

@@ -1,0 +1,142 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/auth/signup",
+    "auth": "none",
+    "description": "Register user (signup validations applied)",
+    "source": "A4/server/src/routes/auth.routes.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/signin",
+    "auth": "none",
+    "description": "Authenticate user; returns JWT",
+    "source": "A4/server/src/routes/auth.routes.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/questions/",
+    "auth": "token+teacher",
+    "description": "Create a new question (teacher only)",
+    "source": "A4/server/src/routes/question.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/questions/",
+    "auth": "token",
+    "description": "Retrieve all questions",
+    "source": "A4/server/src/routes/question.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/questions/:id",
+    "auth": "token",
+    "description": "Retrieve question by id",
+    "source": "A4/server/src/routes/question.routes.js"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/questions/:id",
+    "auth": "token+teacher",
+    "description": "Update question by id (teacher only)",
+    "source": "A4/server/src/routes/question.routes.js"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/questions/:id",
+    "auth": "token+teacher",
+    "description": "Delete question by id (teacher only)",
+    "source": "A4/server/src/routes/question.routes.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/tests/",
+    "auth": "token+teacher",
+    "description": "Create a new test (teacher only)",
+    "source": "A4/server/src/routes/test.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/tests/",
+    "auth": "token",
+    "description": "Retrieve all tests",
+    "source": "A4/server/src/routes/test.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/tests/:id",
+    "auth": "token",
+    "description": "Retrieve test by id",
+    "source": "A4/server/src/routes/test.routes.js"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/tests/:id",
+    "auth": "token+teacher",
+    "description": "Update test by id (teacher only)",
+    "source": "A4/server/src/routes/test.routes.js"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/tests/:id",
+    "auth": "token+teacher",
+    "description": "Delete test by id (teacher only)",
+    "source": "A4/server/src/routes/test.routes.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/tests/:testId/questions",
+    "auth": "token+teacher",
+    "description": "Add question to test (teacher only)",
+    "source": "A4/server/src/routes/test.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/",
+    "auth": "token+teacher",
+    "description": "Retrieve all students (teacher only)",
+    "source": "A4/server/src/routes/student.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/student/:id",
+    "auth": "token+teacher",
+    "description": "Retrieve single student by id",
+    "source": "A4/server/src/routes/student.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/test/:testId",
+    "auth": "token+teacher",
+    "description": "Get test-level report (teacher only)",
+    "source": "A4/server/src/routes/report.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/student/:studentId",
+    "auth": "token",
+    "description": "Get student report",
+    "source": "A4/server/src/routes/report.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/dashboard/stats",
+    "auth": "token+teacher",
+    "description": "Get dashboard statistics (teacher only)",
+    "source": "A4/server/src/routes/report.routes.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/attempts/",
+    "auth": "token",
+    "description": "Create a new attempt (student submits exam)",
+    "source": "A4/server/src/routes/attempt.routes.js"
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "auth": "none",
+    "description": "API root / health check",
+    "source": "A4/server/server.js"
+  }
+]

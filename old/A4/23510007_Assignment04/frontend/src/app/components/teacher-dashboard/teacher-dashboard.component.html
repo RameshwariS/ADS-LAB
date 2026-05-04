@@ -1,0 +1,134 @@
+<div class="app-shell">
+  <div class="app-frame overflow-hidden lg:grid lg:grid-cols-[18rem_1fr]">
+    <aside class="border-b border-slate-200 bg-slate-900 p-6 text-white lg:border-b-0 lg:border-r lg:border-slate-700/70">
+      <p class="text-xs uppercase tracking-[0.18em] text-teal-200">Teacher Workspace</p>
+      <h1 class="mt-3 text-2xl font-bold">Exam Control Center</h1>
+
+      <nav class="mt-8 space-y-2">
+        <button (click)="activeTab = 'questions'" [class.bg-white]="activeTab === 'questions'" [class.text-slate-900]="activeTab === 'questions'"
+          class="w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/15">
+          Question Bank
+        </button>
+        <button (click)="activeTab = 'exams'" [class.bg-white]="activeTab === 'exams'" [class.text-slate-900]="activeTab === 'exams'"
+          class="w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/15">
+          Create Exam
+        </button>
+        <button (click)="activeTab = 'reports'" [class.bg-white]="activeTab === 'reports'" [class.text-slate-900]="activeTab === 'reports'"
+          class="w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/15">
+          Reports
+        </button>
+      </nav>
+
+      <button (click)="logout()" class="btn-plain mt-8 w-full border-white/30 bg-transparent text-white hover:bg-white/10">
+        Logout
+      </button>
+    </aside>
+
+    <main class="p-4 md:p-8">
+      <header class="mb-7 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+            {{ activeTab === 'questions' ? 'Manage Questions' : activeTab === 'exams' ? 'Build Exams' : 'Performance Reports' }}
+          </h2>
+          <p class="subtle mt-1 text-sm">Teacher tools for question curation and exam management.</p>
+        </div>
+      </header>
+
+      <div *ngIf="activeTab === 'questions'" class="space-y-6">
+        <section class="glass-card p-6">
+          <h3 class="text-lg font-semibold text-slate-900">Add or Edit Question</h3>
+          <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="space-y-3">
+              <textarea [(ngModel)]="newQuestion.questionText" placeholder="Enter question text" class="field min-h-[130px]"></textarea>
+              <input [(ngModel)]="newQuestion.imageUrl" placeholder="Image URL (optional)" class="field">
+              <input [(ngModel)]="newQuestion.mathExpression" placeholder="Math expression (optional)" class="field">
+            </div>
+            <div class="space-y-3">
+              <div *ngFor="let opt of newQuestion.options; let i = index" class="flex items-center gap-2">
+                <input type="checkbox" [(ngModel)]="opt.isCorrect" class="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-500">
+                <input [(ngModel)]="opt.optionText" placeholder="Option {{i+1}}" class="field">
+              </div>
+              <button (click)="saveQuestion()" class="btn-main w-full">Save Question</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card overflow-x-auto">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Question</th>
+                <th class="px-5 py-3 font-semibold">Options</th>
+                <th class="px-5 py-3 font-semibold">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr *ngFor="let q of questions">
+                <td class="px-5 py-4">
+                  <p class="font-medium text-slate-900">{{q.questionText}}</p>
+                  <p *ngIf="q.mathExpression" class="mt-1 text-xs text-teal-700">{{q.mathExpression}}</p>
+                  <img *ngIf="q.imageUrl" [src]="q.imageUrl" class="mt-2 h-16 rounded-md border border-slate-200">
+                </td>
+                <td class="px-5 py-4 text-slate-600">{{q.options?.length}} options</td>
+                <td class="px-5 py-4">
+                  <button (click)="editQuestion(q)" class="font-semibold text-teal-700 hover:text-teal-800">Edit</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div *ngIf="activeTab === 'exams'" class="space-y-6">
+        <section class="glass-card p-6">
+          <h3 class="text-lg font-semibold text-slate-900">Create New Exam</h3>
+          <div class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="space-y-3">
+              <input [(ngModel)]="newExam.title" placeholder="Exam title" class="field">
+              <textarea [(ngModel)]="newExam.description" placeholder="Description" class="field min-h-[100px]"></textarea>
+              <input type="number" [(ngModel)]="newExam.durationMinutes" class="field" placeholder="Duration in minutes">
+              <button (click)="saveExam()" class="btn-main w-full">Create Exam</button>
+            </div>
+
+            <div>
+              <h4 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Select Questions</h4>
+              <div class="max-h-[320px] overflow-y-auto rounded-xl border border-slate-200 bg-white">
+                <label *ngFor="let q of questions" class="flex cursor-pointer items-start gap-3 border-b border-slate-100 px-3 py-3 last:border-b-0 hover:bg-slate-50">
+                  <input type="checkbox" [checked]="newExam.questionIds.includes(q.id)" (change)="toggleQuestionForExam(q.id)"
+                    class="mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-500">
+                  <span class="text-sm text-slate-700">{{q.questionText}}</span>
+                </label>
+                <div *ngIf="questions.length === 0" class="px-4 py-8 text-center text-sm text-slate-400">
+                  Add questions first to build an exam.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card overflow-x-auto">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-600">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Exam Title</th>
+                <th class="px-5 py-3 font-semibold">Questions</th>
+                <th class="px-5 py-3 font-semibold">Duration</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr *ngFor="let e of exams">
+                <td class="px-5 py-4 font-semibold text-slate-900">{{e.title}}</td>
+                <td class="px-5 py-4 text-slate-600">{{e.Questions?.length || 0}} questions</td>
+                <td class="px-5 py-4 text-slate-600">{{e.durationMinutes}} mins</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div *ngIf="activeTab === 'reports'">
+        <app-report-view></app-report-view>
+      </div>
+    </main>
+  </div>
+</div>

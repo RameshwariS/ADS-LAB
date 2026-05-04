@@ -1,0 +1,76 @@
+version: "3.8"
+
+services:
+  pg_node1:
+    image: postgres:16
+    container_name: pg_node1
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5431:5432"
+    volumes:
+      - pg_node1_data:/var/lib/postgresql/data
+      - ./node1/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - pg_cluster_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pg_node2:
+    image: postgres:16
+    container_name: pg_node2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_node2_data:/var/lib/postgresql/data
+      - ./node2/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - pg_cluster_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pg_node3:
+    image: postgres:16
+    container_name: pg_node3
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_node3_data:/var/lib/postgresql/data
+      - ./node3/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - pg_cluster_net
+    depends_on:
+      pg_node1:
+        condition: service_healthy
+      pg_node2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pg_node1_data:
+  pg_node2_data:
+  pg_node3_data:
+
+networks:
+  pg_cluster_net:
+    driver: bridge

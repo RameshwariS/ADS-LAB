@@ -1,0 +1,42 @@
+<div class="glass-card p-5 md:p-6">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h3 class="text-2xl font-bold tracking-tight text-slate-900">Exam Performance Report</h3>
+    <button class="btn-plain">Export CSV</button>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-left text-sm">
+      <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+        <tr>
+          <th class="px-4 py-3 font-semibold">Student</th>
+          <th class="px-4 py-3 font-semibold">Exam</th>
+          <th class="px-4 py-3 font-semibold">Status</th>
+          <th class="px-4 py-3 font-semibold">Score</th>
+          <th class="px-4 py-3 font-semibold">Date</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <tr *ngFor="let row of reportData" class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-semibold text-slate-900">{{row.studentName}}</td>
+          <td class="px-4 py-3 text-slate-600">{{row.examTitle}}</td>
+          <td class="px-4 py-3">
+            <span
+              [ngClass]="{
+                'bg-emerald-100 text-emerald-700': row.status === 'Completed',
+                'bg-sky-100 text-sky-700': row.status === 'Ongoing',
+                'bg-rose-100 text-rose-700': row.status === 'Terminated'
+              }"
+              class="rounded-full px-2.5 py-1 text-xs font-semibold"
+            >
+              {{row.status}}
+            </span>
+          </td>
+          <td class="px-4 py-3 font-semibold" [class.text-emerald-700]="row.score >= 40" [class.text-rose-700]="row.score < 40">
+            {{row.score}}%
+          </td>
+          <td class="px-4 py-3 text-slate-500">{{row.date}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

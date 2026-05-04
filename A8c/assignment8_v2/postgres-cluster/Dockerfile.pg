@@ -1,0 +1,8 @@
+# PostgreSQL 15 with pglogical extension pre-installed
+FROM postgres:15
+
+RUN apt-get update && apt-get install -y \
+    postgresql-15-pglogical \
+    && rm -rf /var/lib/apt/lists/*
+
+# pglogical must be in shared_preload_libraries — handled by postgresql.conf

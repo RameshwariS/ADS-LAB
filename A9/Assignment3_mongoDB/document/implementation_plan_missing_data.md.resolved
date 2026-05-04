@@ -1,0 +1,19 @@
+# Plan to Fix Empty Student Dashboard
+
+The student dashboard is empty because the `section`, `teaches`, and `takes` tables currently contain no data. I will populate these tables with sample records to ensure full functionality.
+
+## Proposed Changes
+
+### [Server]
+
+#### [MODIFY] [seed.sql](file:///d:/ADS%20Lab/Assignment3/server/seed.sql)
+- Add entries for the `section` table defining when and where courses are held.
+- Add entries for the `teaches` table assigning instructors to sections.
+- Add entries for the `takes` table enrolling students (including `zhang`) in sections.
+
+## Verification Plan
+
+### Manual Verification
+1. Run `node init-db.js` to re-initialize the database with the new seed data.
+2. Log in as a student (`zhang` / `password123`).
+3. Verify that the dashboard now correctly lists enrolled courses.

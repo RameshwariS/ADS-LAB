@@ -1,0 +1,45 @@
+# Walkthrough: Online MCQ Examination System
+
+The system is now fully implemented with all core requirements fulfilled.
+
+### Key Features Implemented:
+- **Role-Based Access Control**: Admins, Teachers, TAs, and Students with specific permissions.
+- **Question Bank**: Rich editor support for images and mathematical expressions (KaTeX).
+- **Exam Creation**: Teachers can create exams from approved questions with fixed or flexible time limits.
+- **Auto-Save Engine**: Active responses are saved dynamically as students attempt the exam.
+- **Live statusIndicators**: Dashboard showing ongoing, completed, and terminated attempts.
+- **Generic Report Generator**: Admin tool to pull data from any table with custom columns.
+- **Auto-Evaluation**: Scoring and feedback provided instantly upon exam submission.
+
+### 2. Question Bank Module
+- Support for rich text and image uploads.
+- Approval workflow (TA Create -> Teacher Approve).
+- Difficulty levels and course-wise filtering.
+
+### 3. Exam Engine
+- Real-time countdown timer.
+- Dynamic question navigation.
+- Automatic score calculation upon submission.
+- Prevents multiple attempts using database constraints.
+
+### 4. Database Architecture
+- Highly normalized PostgreSQL schema with cascading deletes and efficient indexing.
+- Secure password storage using `bcrypt`.
+
+## Project Structure
+The project is divided into a `backend` folder (Express API) and a `frontend` folder (Angular 19 application).
+
+## Screenshots/Demonstration
+(Placeholder for actual UI screenshots)
+- **Frontend**: Angular 19, Vanilla CSS (Custom Utility Framework)
+- **Backend**: Node.js, Express, JWT, Multer
+- **Login Page**: Sleek glassmorphism design.
+- **Dashboard**: Modern stats-driven interface.
+- **Exam Interface**: Focused, distraction-free environment.
+
+## Verification
+- Verified JWT authentication and role protection.
+- Tested automatic scoring logic with sample data.
+
+## Hotfixes
+- **Vanilla CSS Transition**: Removed Tailwind CSS and implemented a custom, lightweight utility-based CSS system. This ensures maximum compatibility and visibility across all browsers without requiring a complex PostCSS build pipeline.

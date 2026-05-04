@@ -1,0 +1,114 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/login",
+    "auth": "none",
+    "description": "Authenticate user; returns JWT and role",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/users",
+    "auth": "admin",
+    "description": "Create a new user",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/users",
+    "auth": "admin",
+    "description": "List users (id,username,role)",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/users/:id",
+    "auth": "admin",
+    "description": "Update a user by id",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/users/:id",
+    "auth": "admin",
+    "description": "Delete a user by id",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "auth": "token",
+    "description": "Return authenticated user info",
+    "source": "A3/23510007_Assignment03/backend/server.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/students/",
+    "auth": "token",
+    "description": "List students with department name",
+    "source": "A3/23510007_Assignment03/backend/student.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/students/",
+    "auth": "admin",
+    "description": "Create a student (name,email,dept_id)",
+    "source": "A3/23510007_Assignment03/backend/student.js"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/students/:id",
+    "auth": "admin",
+    "description": "Update a student by id",
+    "source": "A3/23510007_Assignment03/backend/student.js"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/students/:id",
+    "auth": "admin",
+    "description": "Delete a student by id",
+    "source": "A3/23510007_Assignment03/backend/student.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/departments/",
+    "auth": "token",
+    "description": "List departments",
+    "source": "A3/23510007_Assignment03/backend/department.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/departments/",
+    "auth": "admin",
+    "description": "Create a department (name)",
+    "source": "A3/23510007_Assignment03/backend/department.js"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/departments/:id",
+    "auth": "admin",
+    "description": "Update a department by id",
+    "source": "A3/23510007_Assignment03/backend/department.js"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/departments/:id",
+    "auth": "admin",
+    "description": "Delete a department by id",
+    "source": "A3/23510007_Assignment03/backend/department.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/report/tables",
+    "auth": "token",
+    "description": "List allowed tables for report endpoint",
+    "source": "A3/23510007_Assignment03/backend/report.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/report/:table",
+    "auth": "token",
+    "description": "Return rows for allowed tables (studentmis, departments, users)",
+    "source": "A3/23510007_Assignment03/backend/report.js"
+  }
+]

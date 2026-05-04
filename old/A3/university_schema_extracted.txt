@@ -1,0 +1,103 @@
+---PAGE 1---
+A P P E N D I X 
+A
+Detailed University Schema 
+In this appendix, we present the full details of our running- example university database. 
+In Section A.1 we present the full schema as used in the text an d the E-R diagram that 
+corresponds to that schema. In Section A.2 we present a relat ively complete SQL data 
+deﬁnition for our running university example. Besides list ing a datatype for each at- 
+tribute, we include a substantial number of constraints. Fi nally, in Section A.3, we 
+present sample data that correspond to our schema. SQL scripts to create all the rela- 
+tions in the schema, and to populate them with sample data, ar e available on the web 
+site of the book, db-book.com .
+A.1 Full Schema 
+The full schema of the university database that is used in the text follows. The corre- 
+sponding schema diagram, and the one used throughout the text, is shown in Figure 
+A.1. 
+classroom (building 
+,room number ,capacity )
+department (dept name ,building ,budget )
+course (course id ,title ,dept name ,credits )
+instructor (ID ,name ,dept name ,salary )
+section (course id ,sec id ,semester ,year ,building ,room number ,time slot id )
+teaches (ID ,course id ,sec id ,semester ,year )
+student (ID ,name ,dept name ,tot cred )
+takes (ID ,course id ,sec id ,semester ,year ,grade )
+advisor (s ID ,i ID )
+time slot (time slot id ,day ,start time ,end time )
+prereq (course id ,prereq id )
+1287 
+
+---PAGE 2---
+1288 Appendix A Detailed University Schema 
+ID 
+course_id 
+sec_id 
+semester 
+year 
+grade 
+ID 
+name 
+dept_name 
+tot_cred 
+building 
+room_number 
+capacity 
+s_id 
+i_id 
+ID 
+course_id 
+sec_id
+semester
+year
+takes 
+section 
+classroom 
+teaches
+prereq 
+course_id 
+prereq_id 
+course_id
+title
+dept_name
+credits
+course
+student
+dept_name 
+building
+budget
+department
+instructor 
+ID 
+name 
+dept_name 
+salary 
+advisor 
+time_slot 
+time_slot_id
+day 
+start_time
+end_time 
+course_id 
+sec_id 
+semester 
+year 
+building 
+room_number 
+time_slot_id 
+Figure A.1 Schema diagram for the university database. 
+A.2 DDL 
+In this section, we present a relatively complete SQL data deﬁnition for our example. 
+Besides listing a datatype for each attribute, we include a s ubstantial number of con- 
+straints. 
+create table classroom 
+(building varchar (15), 
+room number varchar (7), 
+capacity numeric (4,0), 
+primary key (building ,room number )); 
+create table department 
+(dept name varchar (20), 
+building varchar (15), 
+budget numeric (12,2) check (budget > 0), 
+primary key (dept name )); 
+

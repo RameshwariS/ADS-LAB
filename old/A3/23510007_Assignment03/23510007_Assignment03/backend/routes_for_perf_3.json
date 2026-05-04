@@ -1,0 +1,93 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/login",
+    "auth": "none",
+    "description": "Authenticate user and return JWT + role",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/users",
+    "auth": "admin",
+    "description": "Create portal user",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/users",
+    "auth": "admin",
+    "description": "List users",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/users/:id",
+    "auth": "admin",
+    "description": "Update user",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/users/:id",
+    "auth": "admin",
+    "description": "Delete user",
+    "source": "A3/23510007_Assignment03/backend/auth.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "auth": "token",
+    "description": "Return authenticated token payload",
+    "source": "A3/23510007_Assignment03/backend/server.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/entities/metadata",
+    "auth": "token",
+    "description": "List metadata (columns and primary keys) for all schema entities",
+    "source": "A3/23510007_Assignment03/backend/entities.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/entities/:table",
+    "auth": "token",
+    "description": "Read rows for an allowed schema table",
+    "source": "A3/23510007_Assignment03/backend/entities.js"
+  },
+  {
+    "method": "POST",
+    "path": "/api/entities/:table",
+    "auth": "admin",
+    "description": "Insert row into schema table",
+    "source": "A3/23510007_Assignment03/backend/entities.js"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/entities/:table",
+    "auth": "admin",
+    "description": "Update row by primary key object (keys + data payload)",
+    "source": "A3/23510007_Assignment03/backend/entities.js"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/entities/:table",
+    "auth": "admin",
+    "description": "Delete row by primary key object (keys payload)",
+    "source": "A3/23510007_Assignment03/backend/entities.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/report/tables",
+    "auth": "token",
+    "description": "List reportable tables",
+    "source": "A3/23510007_Assignment03/backend/report.js"
+  },
+  {
+    "method": "GET",
+    "path": "/api/report/:table",
+    "auth": "token",
+    "description": "Generic report output for allowed tables",
+    "source": "A3/23510007_Assignment03/backend/report.js"
+  }
+]
