@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PostgreSQL CRUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Database Panel</h1>
+
+  <!-- Insert -->
+  <div class="card">
+    <h2>Insert Data</h2>
+    <input type="text" id="table" placeholder="Table name">
+    <input type="number" id="id" placeholder="ID">
+    <input type="text" id="name" placeholder="Name">
+    <button onclick="addData()">Add</button>
+  </div>
+
+  <!-- Delete -->
+  <div class="card">
+    <h2>Delete Data</h2>
+    <input type="text" id="delTable" placeholder="Table name">
+    <input type="number" id="delId" placeholder="ID">
+    <button onclick="deleteData()">Delete</button>
+  </div>
+
+  <!-- Tables -->
+  <div class="card">
+    <h2>Tables</h2>
+    <button onclick="getTables()">Show Tables</button>
+    <ul id="tables"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

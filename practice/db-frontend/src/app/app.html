@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Database Panel</h1>
+
+  <!-- Insert -->
+  <div class="card">
+    <h2>Insert Data</h2>
+    <input [(ngModel)]="table" placeholder="Table name">
+    <input [(ngModel)]="id" type="number" placeholder="ID">
+    <input [(ngModel)]="name" placeholder="Name">
+    <button (click)="addData()">Add</button>
+  </div>
+
+  <!-- Delete -->
+  <div class="card">
+    <h2>Delete Data</h2>
+    <input [(ngModel)]="delTable" placeholder="Table name">
+    <input [(ngModel)]="delId" type="number" placeholder="ID">
+    <button (click)="deleteData()">Delete</button>
+  </div>
+
+  <!-- Tables -->
+  <div class="card">
+    <h2>Tables</h2>
+    <button (click)="getTables()">Show Tables</button>
+    <ul>
+      <li *ngFor="let t of tables">{{ t }}</li>
+    </ul>
+  </div>
+</div>

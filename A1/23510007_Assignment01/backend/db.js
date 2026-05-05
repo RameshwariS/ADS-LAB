@@ -3,8 +3,8 @@ const { Pool } = require("pg");
 const pool = new Pool({
   user: "postgres",
   host: "localhost",
-  database: "db23510007",
-  password: "123123",
+  database: "postgres",
+  password: "1234",
   port: 5432
 });
 
