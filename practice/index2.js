@@ -1,48 +1,81 @@
-const express = require('express');
-const cors = require('cors');
-const mongoose = require('mongoose');
+const express = require("express");
+const mongoose = require("mongoose");
 
 const app = express();
-app.use(cors());
 app.use(express.json());
 
-// connect to MongoDB
-mongoose.connect('mongodb://127.0.0.1:27017/testdb');
+// Connect to MongoDB
+mongoose.connect("mongodb://127.0.0.1:27017/mydb")
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log(err));
 
-// common schema
-const schema = new mongoose.Schema({
-  id: Number,
-  name: String
-}, { strict: false });
+// Schema + Model
+const userSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  age: Number
+});
 
-// dynamic model (collection = table)
-const getModel = (collection) => {
-  return mongoose.models[collection] ||
-         mongoose.model(collection, schema, collection);
-};
+const User = mongoose.model("User", userSchema);
+
+// -------- REST API --------
+
+// CREATE
+app.post("/api/users", async (req, res) => {
+  try {
+    const user = new User(req.body);
+    const saved = await user.save();
+    res.json(saved);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+});
+
+// READ ALL
+app.get("/api/users", async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+});
+
+// READ ONE
+app.get("/api/users/:id", async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    res.json(user);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+});
+
+// UPDATE
+app.put("/api/users/:id", async (req, res) => {
+  try {
+    const updated = await User.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    res.json(updated);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+});
 
 // DELETE
-app.delete("/del/:table/:id", async (req, res) => {
-  const { table, id } = req.params;
-  const Model = getModel(table);
-
-  await Model.deleteOne({ id: Number(id) });
-
-  res.json({ success: true });
+app.delete("/api/users/:id", async (req, res) => {
+  try {
+    await User.findByIdAndDelete(req.params.id);
+    res.json({ message: "User deleted" });
+  } catch (err) {
+    res.status(500).json(err);
+  }
 });
 
-// INSERT
-app.post("/post_table/:table", async (req, res) => {
-  const { table } = req.params;
-  const { id, name } = req.body;
-
-  const Model = getModel(table);
-
-  await Model.create({ id, name });
-
-  res.json({ success: true });
-});
-
+// Start server
 app.listen(3000, () => {
-  console.log("server started");
+  console.log("Server running on http://localhost:3000");
 });
